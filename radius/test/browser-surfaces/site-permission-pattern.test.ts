@@ -10,9 +10,9 @@ for (const [origin, expected] of [
   ['http://127.1:18779/path', 'http://127.0.0.1:18779'],
   ['http://[::1]:18779', 'http://[::1]:18779'],
   ['https://[2001:db8::1]/path', 'https://[2001:db8::1]'],
-  ['https://example.test:8443/path', '[*.]example.test'],
-  ['https://sub.example.test', '[*.]sub.example.test'],
-  ['http://localhost:18779', '[*.]localhost'],
+  ['https://example.test:8443/path', 'https://example.test:8443'],
+  ['https://sub.example.test', 'https://sub.example.test'],
+  ['http://localhost:18779', 'http://localhost:18779'],
   ['file:///tmp/fixture.html', 'file:///tmp/fixture.html'],
   ['not a URL', 'not a URL'],
   ['http://0x7f000001:18779/path', 'http://127.0.0.1:18779'],
@@ -20,9 +20,11 @@ for (const [origin, expected] of [
   ['http://0177.0.0.1:18779/path', 'http://127.0.0.1:18779'],
   ['http://127.0.0.1:80/path', 'http://127.0.0.1'],
   ['https://[0:0:0:0:0:0:0:1]:443/path', 'https://[::1]'],
-  ['https://EXAMPLE.test.:443/path', '[*.]example.test.'],
-  ['https://bücher.example/path', '[*.]xn--bcher-kva.example'],
+  ['https://EXAMPLE.test.:443/path', 'https://example.test.'],
+  ['https://bücher.example/path', 'https://xn--bcher-kva.example'],
   ['data:text/plain,owned', 'data:text/plain,owned'],
+  ['http://example.test/path', 'http://example.test'],
+  ['https://example.test:443/', 'https://example.test'],
 ]) {
   test(`permission content-setting pattern: ${origin}`, () => {
     assert.equal(sitePatternFromOrigin(origin), expected)
