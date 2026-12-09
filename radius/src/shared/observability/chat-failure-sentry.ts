@@ -28,8 +28,14 @@ function failureFingerprint(message: string): string {
  * than runtime bugs (e.g., trying to run a local-only Codex config/API key on
  * another Mac). These are surfaced in the chat UI and counted via metrics, not
  * captured as Sentry errors.
+ *
+ * Provider safety-filter stops (`reason: content_filter`) are model refusals,
+ * not Radius bugs; other stream disconnects are still reported.
  */
 function isExpectedChatPolicyError(message: string): boolean {
+  if (/\breason:\s*content_filter\b/i.test(message)) {
+    return true
+  }
   if (/^This Codex chat uses (?:the model provider ".+" from the person's own Codex configuration|an API key saved in Radius), which Radius (?:cannot|does not) take to another Mac/i.test(message)) {
     return true
   }
